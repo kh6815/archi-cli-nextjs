@@ -1,32 +1,15 @@
-import Link from 'next/link';
+'use client';
 
-export default function Footer() {
+const Footer: React.FC = () => {
   return (
-    <footer className="bg-white border-t">
-      <div className="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between text-gray-600 text-sm gap-4">
-        {/* 로고 + 간단 설명 */}
-        <div className="flex flex-col sm:flex-row items-center gap-2">
-          <Link href="/" className="text-blue-600 font-bold">
-            ConvertPDF
-          </Link>
-          <span className="hidden sm:inline">신뢰할 수 있는 변환서비스</span>
-        </div>
-
-        {/* 링크 최소화 */}
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link href="/privacy" className="hover:text-blue-600">
-            개인정보처리방침
-          </Link>
-          <Link href="/terms" className="hover:text-blue-600">
-            이용약관
-          </Link>
-        </div>
-      </div>
-
-      {/* 저작권 */}
-      <div className="text-center text-gray-400 text-xs py-2">
-        © {new Date().getFullYear()} ConvertPDF. All rights reserved.
-      </div>
+    <footer className="bg-[#333] text-white p-5 text-center w-full box-border">
+      <p className="m-0">&copy; 2025 archi 백엔드 커뮤니티. All rights reserved.</p>
+      <p className="m-0">
+        <a href="/about" className="text-white no-underline">커뮤니티 사이트 입니다.</a> |{" "}
+        <a href="/contact" className="text-white no-underline">링크드인 사이트</a>
+      </p>
     </footer>
   );
 }
+
+export default Footer;
