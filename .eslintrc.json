@@ -1,0 +1,15 @@
+{
+  "extends": "next/core-web-vitals",
+  "rules": {
+    "import/no-unresolved": 0,
+    "no-console": "off",
+    "no-undefined": "off", // undefined 선언시에 경로를 띄워줄지
+    "no-shadow": "off", // 내부, 외부에 같은 이름을 가진 변수명
+    "max-nested-callbacks": ["error", 5],
+    "react-hooks/rules-of-hooks": "off",
+    "react-hooks/exhaustive-deps": "off",
+    "react/jsx-filename-extension": [1, { "extensions": [".tsx"] }],
+    "eslint-plugin-import/order": "off",
+    "@next/next/no-img-element": "off"
+  }
+}

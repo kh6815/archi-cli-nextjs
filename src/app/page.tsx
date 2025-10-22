@@ -1,49 +1,52 @@
+// 'use client';
+
+// import { useEffect, useState } from 'react';
+// import Header, { HeaderType } from '@/app/_components/Header';
+// import Footer from '@/app/_components/Footer';
+// import CategoryBar from '@/app/_components/CategoryBar';
+// import PopularPosts from '@/app/post/_components/PopularPosts';
+// import PostList from '@/app/post/_components/PostList';
+// import { usePathname, useRouter } from 'next/navigation';
+// import AxiosInterceptors from '@/app/_util/AxiosInterceptors';
+
+// export default function Home() {
+//   const [urlPath, setUrlPath] = useState(HeaderType.ORIGIN);
+//   const pathname = usePathname();
+
+//   useEffect(() => {
+//     // 로그인 페이지일 경우 LOGIN 타입을 설정, 그 외의 경우 ORIGIN 타입을 설정
+//     if (pathname === '/login') {
+//       setUrlPath(HeaderType.LOGIN);
+//     } else if (pathname === '/signup') {
+//       setUrlPath(HeaderType.SIGNUP);
+//     } else {
+//       setUrlPath(HeaderType.ORIGIN);
+//     }
+//   }, [pathname]);
+
+//   return (
+//     <div className="flex flex-col min-h-screen overflow-visible bg-gray-50">
+//       {/* <AxiosInterceptors /> */}
+//       <Header type={urlPath} />
+
+//       <div className="flex flex-col min-h-screen overflow-visible">
+//         <CategoryBar />
+//         <div className="flex-1 p-5">
+//           <PopularPosts />
+//           <PostList categoryId={0} />
+//         </div>
+//         <Footer />
+//       </div>
+
+//       <Footer />
+//     </div>
+//   );
+// }
+
 'use client';
 
-import { useState } from 'react';
-import Header from '@/app/_component/Header';
-import Footer from '@/app/_component/Footer';
-import { usePostConvertHtmlToPdf } from '@/app/_querys/UploadQuery';
-
-export default function Home() {
-  const [files, setFiles] = useState<File[]>([]);
-  const [pdfUrls, setPdfUrls] = useState<string[]>([]);
-
-  const mutation = usePostConvertHtmlToPdf({
-    onSuccess: (data) => setPdfUrls(data?.data || []),
-    onError: (err) => alert(err?.response?.data?.message || '업로드 실패'),
-  });
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files) return;
-    const selectedFiles = Array.from(e.target.files).filter((file) => file.name.toLowerCase().endsWith('.html'));
-    setFiles(selectedFiles);
-  };
-
-  const handleSubmit = () => {
-    if (files.length === 0) return alert('파일을 선택해주세요.');
-    mutation.mutate(files);
-  };
-
-  return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header />
-      <main className="flex-1 flex items-center justify-center px-4 pt-28">
-        <div className="max-w-lg w-full bg-white rounded-2xl shadow-lg p-8">
-          <input type="file" accept=".html" multiple onChange={handleFileChange} />
-          <button onClick={handleSubmit} disabled={mutation.isPending || files.length === 0}>
-            {mutation.isPending ? '변환 중...' : 'PDF로 변환하기'}
-          </button>
-
-          {pdfUrls.length > 0 &&
-            pdfUrls.map((url, idx) => (
-              <a key={idx} href={url} download>
-                PDF {idx + 1} 다운로드
-              </a>
-            ))}
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
+function Page() {
+  return <div>페이지</div>;
 }
+
+export default Page;

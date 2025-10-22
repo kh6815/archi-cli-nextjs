@@ -1,11 +1,28 @@
-import { axiosClient } from "@util/axiosClient";
-import { AddCommentReq, AddPostReqDto, DeleteCommentReq, DeletePostReq, GetCategoryListDto, GetPostReqDto, NoticeDto, NoticeListDto, PopularPostDto, PostCommentListDto, PostDto, PostListDto, UpdateCommentLikeReq, UpdateCommentReq, UpdateContentLikeReq, UpdatePostReq, UserCommentDto } from "@api/dto/post";
-import { PagingDto, ResponseDto, ResponsePaingDto } from "@api/dto/responseDto";
+import { axiosClient } from '@/app/_util/axiosClient';
+import {
+  AddCommentReq,
+  AddPostReqDto,
+  DeleteCommentReq,
+  DeletePostReq,
+  GetCategoryListDto,
+  GetPostReqDto,
+  NoticeDto,
+  NoticeListDto,
+  PopularPostDto,
+  PostCommentListDto,
+  PostDto,
+  PostListDto,
+  UpdateCommentLikeReq,
+  UpdateCommentReq,
+  UpdateContentLikeReq,
+  UpdatePostReq,
+  UserCommentDto,
+} from '@/app/_api/dto/post';
+import { PagingDto, ResponseDto, ResponsePaingDto } from '@/app/_api/dto/responseDto';
 
 const apiUrl = process.env.REACT_APP_API_URL;
 
-export const getCategoryList = async (
-): Promise<ResponseDto<GetCategoryListDto>> => {
+export const getCategoryList = async (): Promise<ResponseDto<GetCategoryListDto>> => {
   console.log('getCategoryList');
   const url = `${apiUrl}/content/list/category`;
   const res = await axiosClient.get<ResponseDto<GetCategoryListDto>>(url);
@@ -26,137 +43,116 @@ export const getCategoryList = async (
   // return res;
 };
 
-export const GetPost = async (
-  postId: number
-): Promise<ResponseDto<PostDto>> => {
+export const GetPost = async (postId: number): Promise<ResponseDto<PostDto>> => {
   console.log('GetPost');
   const url = `${apiUrl}/content/get/${postId}`;
   const res = await axiosClient.get<ResponseDto<PostDto>>(url);
   return res.data;
 };
 
-export const GetPostList = async (
-  getPostReqDto: GetPostReqDto
-): Promise<ResponsePaingDto<PostListDto[]>> => {
+export const GetPostList = async (getPostReqDto: GetPostReqDto): Promise<ResponsePaingDto<PostListDto[]>> => {
   console.log('GetPostList');
   const url = `${apiUrl}/content/list/${getPostReqDto.categoryId}`;
   const res = await axiosClient.get<ResponsePaingDto<PostListDto[]>>(url, {
     params: {
       page: getPostReqDto.page,
-      size: getPostReqDto.size
-    }
+      size: getPostReqDto.size,
+    },
   });
   return res.data;
 };
 
-export const GetCommentList = async (
-  contentId: number
-): Promise<ResponseDto<PostCommentListDto[]>> => {
+export const GetCommentList = async (contentId: number): Promise<ResponseDto<PostCommentListDto[]>> => {
   console.log('GetCommentList');
   const url = `${apiUrl}/comment/list/${contentId}`;
   const res = await axiosClient.get<ResponseDto<PostCommentListDto[]>>(url);
   return res.data;
 };
 
-export const GetNotice = async (
-  noticeId: number
-): Promise<ResponseDto<NoticeDto>> => {
+export const GetNotice = async (noticeId: number): Promise<ResponseDto<NoticeDto>> => {
   console.log('GetPost');
   const url = `${apiUrl}/content/get/notice/${noticeId}`;
   const res = await axiosClient.get<ResponseDto<NoticeDto>>(url);
   return res.data;
 };
 
-export const GetNoticeList = async (
-): Promise<ResponseDto<NoticeListDto[]>> => {
+export const GetNoticeList = async (): Promise<ResponseDto<NoticeListDto[]>> => {
   console.log('GetNoticeList');
   const url = `${apiUrl}/content/list/notice`;
   const res = await axiosClient.get<ResponseDto<NoticeListDto[]>>(url);
   return res.data;
 };
 
-export const GetPopularPostList = async (
-): Promise<ResponseDto<PopularPostDto[]>> => {
+export const GetPopularPostList = async (): Promise<ResponseDto<PopularPostDto[]>> => {
   console.log('getPopularPostList');
   const url = `${apiUrl}/content/list/popular`;
   const res = await axiosClient.get<ResponseDto<PopularPostDto[]>>(url);
   return res.data;
 };
 
-export const postAddPost = async (
-    addPostInfo: AddPostReqDto,
-  ): Promise<ResponseDto<number>> => {
-    console.log('postAddPost');
-    const url = `${apiUrl}/content/add`;
-    const res = await axiosClient.post<ResponseDto<number>>(url, addPostInfo);
-    return res.data;
-    // const res: ResponseDto<LoginDto> = {
-    //   header: {
-    //     resultCode: 0,
-    //     resultMessage: 'SUCCESS',
-    //   },
-    //   data: {
-    //     id: 'kh6815',
-    //     accessToken: 'accessToken',
-    //     refreshToken: 'refreshToken',
-    //   },
-    //   errorData: null,
-    // };
-  
-    // return res;
-  };
+export const postAddPost = async (addPostInfo: AddPostReqDto): Promise<ResponseDto<number>> => {
+  console.log('postAddPost');
+  const url = `${apiUrl}/content/add`;
+  const res = await axiosClient.post<ResponseDto<number>>(url, addPostInfo);
+  return res.data;
+  // const res: ResponseDto<LoginDto> = {
+  //   header: {
+  //     resultCode: 0,
+  //     resultMessage: 'SUCCESS',
+  //   },
+  //   data: {
+  //     id: 'kh6815',
+  //     accessToken: 'accessToken',
+  //     refreshToken: 'refreshToken',
+  //   },
+  //   errorData: null,
+  // };
 
+  // return res;
+};
 
 export const postUpdateContentLike = async (
-  updateContentLikeInfo: UpdateContentLikeReq,
-): Promise<ResponseDto<Boolean>> => {
+  updateContentLikeInfo: UpdateContentLikeReq
+): Promise<ResponseDto<boolean>> => {
   console.log('postUpdateContentLike');
   const url = `${apiUrl}/content/like`;
-  const res = await axiosClient.post<ResponseDto<Boolean>>(url, updateContentLikeInfo);
+  const res = await axiosClient.post<ResponseDto<boolean>>(url, updateContentLikeInfo);
   return res.data;
 };
 
 export const postUpdateCommentLike = async (
-  updateCommentLikeInfo: UpdateCommentLikeReq,
-): Promise<ResponseDto<Boolean>> => {
+  updateCommentLikeInfo: UpdateCommentLikeReq
+): Promise<ResponseDto<boolean>> => {
   console.log('postUpdateCommentLike');
   const url = `${apiUrl}/comment/like`;
-  const res = await axiosClient.post<ResponseDto<Boolean>>(url, updateCommentLikeInfo);
+  const res = await axiosClient.post<ResponseDto<boolean>>(url, updateCommentLikeInfo);
   return res.data;
 };
 
-export const postAddComment = async (
-  addCommentReq: AddCommentReq,
-): Promise<ResponseDto<number>> => {
+export const postAddComment = async (addCommentReq: AddCommentReq): Promise<ResponseDto<number>> => {
   console.log('postAddComment');
   const url = `${apiUrl}/comment/add`;
   const res = await axiosClient.post<ResponseDto<number>>(url, addCommentReq);
   return res.data;
 };
 
-export const patchUpdateComment = async (
-  updateCommentInfo: UpdateCommentReq,
-): Promise<ResponseDto<Boolean>> => {
+export const patchUpdateComment = async (updateCommentInfo: UpdateCommentReq): Promise<ResponseDto<boolean>> => {
   console.log('postUpdateComment');
   const url = `${apiUrl}/comment/update`;
-  const res = await axiosClient.patch<ResponseDto<Boolean>>(url, updateCommentInfo);
+  const res = await axiosClient.patch<ResponseDto<boolean>>(url, updateCommentInfo);
   return res.data;
 };
 
-export const deleteComment = async (
-  deleteCommentReq: DeleteCommentReq,
-): Promise<ResponseDto<Boolean>> => {
+export const deleteComment = async (deleteCommentReq: DeleteCommentReq): Promise<ResponseDto<boolean>> => {
   console.log('deleteComment');
   const url = `${apiUrl}/comment/delete`;
-  const res = await axiosClient.delete<ResponseDto<Boolean>>(url,{
-    data: deleteCommentReq
+  const res = await axiosClient.delete<ResponseDto<boolean>>(url, {
+    data: deleteCommentReq,
   });
   return res.data;
 };
 
-export const updatePost = async (
-  updatePostReq: UpdatePostReq,
-): Promise<ResponseDto<Boolean>> => {
+export const updatePost = async (updatePostReq: UpdatePostReq): Promise<ResponseDto<boolean>> => {
   console.log('updatePost');
 
   // const formData = new FormData();
@@ -185,45 +181,39 @@ export const updatePost = async (
   //     'Content-Type': 'multipart/form-data',
   //   },
   // });
-  const res = await axiosClient.patch<ResponseDto<Boolean>>(url, updatePostReq);
+  const res = await axiosClient.patch<ResponseDto<boolean>>(url, updatePostReq);
   return res.data;
 };
 
-export const deletePost = async (
-  deletePostReq: DeletePostReq,
-): Promise<ResponseDto<Boolean>> => {
+export const deletePost = async (deletePostReq: DeletePostReq): Promise<ResponseDto<boolean>> => {
   console.log('deletePost');
   const url = `${apiUrl}/content/delete`;
-  const res = await axiosClient.delete<ResponseDto<Boolean>>(url, {
-    data: deletePostReq
+  const res = await axiosClient.delete<ResponseDto<boolean>>(url, {
+    data: deletePostReq,
   });
   return res.data;
 };
 
-export const GetUserPostList = async (
-  pagingDto: PagingDto
-): Promise<ResponsePaingDto<PostListDto[]>> => {
+export const GetUserPostList = async (pagingDto: PagingDto): Promise<ResponsePaingDto<PostListDto[]>> => {
   console.log('GetUserPostList');
   const url = `${apiUrl}/content/user/list/content`;
   const res = await axiosClient.get<ResponsePaingDto<PostListDto[]>>(url, {
     params: {
       page: pagingDto.page,
-      size: pagingDto.size
-    }
+      size: pagingDto.size,
+    },
   });
   return res.data;
 };
 
-export const GetUserCommentList = async (
-  pagingDto: PagingDto
-): Promise<ResponsePaingDto<UserCommentDto[]>> => {
+export const GetUserCommentList = async (pagingDto: PagingDto): Promise<ResponsePaingDto<UserCommentDto[]>> => {
   console.log('GetUserCommentList');
   const url = `${apiUrl}/comment/user/list/comment`;
   const res = await axiosClient.get<ResponsePaingDto<UserCommentDto[]>>(url, {
     params: {
       page: pagingDto.page,
-      size: pagingDto.size
-    }
+      size: pagingDto.size,
+    },
   });
   return res.data;
 };

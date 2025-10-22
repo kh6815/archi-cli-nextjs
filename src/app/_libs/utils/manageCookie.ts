@@ -1,3 +1,4 @@
+'use client';
 import { getCookie, setCookie, deleteCookie } from 'cookies-next';
 
 const setAccessToken = (name: string, value: string) => {

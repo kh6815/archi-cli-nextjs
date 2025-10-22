@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import ReactQueryProviders from '@/app/_component/ReactQueryProviders';
+import ReactQueryProviders from './_components/ReactQueryProviders';
+import { Suspense } from 'react';
+import Loading from './_components/Loading';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -26,8 +28,24 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <ReactQueryProviders>
-        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+          <Suspense fallback={<Loading />}>{children}</Suspense>
+        </body>
       </ReactQueryProviders>
     </html>
   );
 }
+
+// <html lang="ko">
+//   <RecoilRoot>
+//     <QueryClientProvider client={queryClient}>
+//       <body>{children}</body>
+//     </QueryClientProvider>
+//   </RecoilRoot>
+// </html>
+
+// <html lang="ko">
+//   <ReactQueryProviders>
+//     <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+//   </ReactQueryProviders>
+// </html>

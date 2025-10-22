@@ -1,3 +1,4 @@
+'use client';
 import axios from 'axios';
 
 import responseInterceptors from './http.interceptors.response';

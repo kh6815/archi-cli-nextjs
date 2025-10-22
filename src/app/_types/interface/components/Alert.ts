@@ -1,4 +1,5 @@
-import { JSX } from "react";
+'use client';
+import { JSX } from 'react';
 
 export interface IAlert {
   isOpen: boolean;

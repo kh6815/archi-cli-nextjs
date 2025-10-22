@@ -30,5 +30,5 @@ export interface SignUpResDto {
 
 export interface InitPwResDto {
   message: string;
-  isSuccess: Boolean;
+  isSuccess: boolean;
 }

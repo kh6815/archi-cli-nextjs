@@ -1,3 +1,4 @@
+'use client';
 import UploadService from '@/app/_service/UploadService';
 import { useMutation } from '@tanstack/react-query';
 
@@ -25,13 +26,12 @@ interface UseMutationProps {
 //   });
 // };
 
-
 export const usePostConvertHtmlToPdf = ({ onSuccess, onError }: UseMutationProps) => {
   return useMutation<string[], Error, File[]>({
     mutationKey: ['convert-html-to-pdf'],
     mutationFn: async (files: File[]) => {
       const formData = new FormData();
-      files.forEach(file => formData.append('files', file));
+      files.forEach((file) => formData.append('files', file));
 
       const {
         data: { data, code },

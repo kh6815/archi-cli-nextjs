@@ -1,4 +1,4 @@
-import { variantType } from '@/app/_component/common/Button';
+import { variantType } from '@/app/_components/common/Button';
 import { JSX } from 'react';
 import { atom } from 'recoil';
 // import { recoilPersist } from 'recoil-persist';

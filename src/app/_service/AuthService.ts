@@ -1,3 +1,4 @@
+'use client';
 import http, { httpWithoutAuth } from '@/app/_libs/http/http.interceptors.request';
 import { getCookie } from 'cookies-next';
 

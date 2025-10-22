@@ -1,3 +1,4 @@
+'use client';
 export interface IBanner {
   banner_id: number;
   title: string;

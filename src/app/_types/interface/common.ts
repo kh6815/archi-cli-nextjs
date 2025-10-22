@@ -1,3 +1,4 @@
+'use client';
 import { FieldValues, RegisterOptions } from 'react-hook-form';
 
 import { AxiosResponse } from 'axios';
@@ -16,7 +17,7 @@ export interface IError {
 // 응답객체 인터페이스
 export interface IAxiosResponse extends AxiosResponse {
   code: number;
-  message?: string
+  message?: string;
 }
 
 export type HomeFormType = {

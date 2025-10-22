@@ -1,3 +1,4 @@
+'use client';
 import { JSX, useCallback } from 'react';
 import { useRecoilState } from 'recoil';
 import { alertState } from '@/app/_atoms/atom';

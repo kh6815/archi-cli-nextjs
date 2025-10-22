@@ -1,9 +1,10 @@
+'use client';
 import { JSX, useCallback } from 'react';
 
 import { useRecoilState } from 'recoil';
 
 import { modalState } from '../../_atoms/atom';
-import { variantType } from '@/app/_component/common/Button';
+import { variantType } from '@/app/_components/common/Button';
 
 export type OpenModalType = {
   title: string;
